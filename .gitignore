@@ -1,0 +1,17 @@
+# Ignore generated outputs and very large artifacts
+outputs/
+*.pt
+
+# Ignore common large/downloaded assets
+*.zip
+*.pdf
+
+# Ignore macOS metadata folders
+__MACOSX/
+
+# Ignore large dataset artifact from repo history
+data/train.jsonl
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
