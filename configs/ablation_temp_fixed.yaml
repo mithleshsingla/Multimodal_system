@@ -1,0 +1,24 @@
+# configs/ablation_temp_fixed.yaml — ablation: fixed temperature=0.07 vs learnable (default)
+# The only change vs default.yaml is fixed_temperature replaces the learnable parameter.
+# Run: python train.py --config configs/ablation_temp_fixed.yaml
+
+data_dir:    "data"
+output_dir:  "outputs/ablation_temp_fixed"
+
+text_model_name: "sentence-transformers/all-MiniLM-L6-v2"
+embed_dim:   256
+lora_rank:   8
+max_text_len: 64
+
+epochs:       30
+batch_size:   64
+lr:           3.0e-4
+weight_decay: 0.01
+warmup_ratio: 0.05
+num_workers:  2
+
+seed: 42
+
+# Fixed temperature — registered as buffer (not trained), value=0.07 (CLIP default).
+# Remove this key (or set to null) to use learnable temperature instead.
+fixed_temperature: 0.07

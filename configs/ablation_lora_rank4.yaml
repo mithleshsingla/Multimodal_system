@@ -1,0 +1,19 @@
+# configs/ablation_lora_rank4.yaml — ablation: LoRA rank=4 vs rank=8 (default)
+# Run: python train.py --config configs/ablation_lora_rank4.yaml
+
+data_dir:    "data"
+output_dir:  "outputs/ablation_lora_rank4"
+
+text_model_name: "sentence-transformers/all-MiniLM-L6-v2"
+embed_dim:   256
+lora_rank:   4                # changed from 8
+max_text_len: 64
+
+epochs:       30
+batch_size:   64
+lr:           3.0e-4
+weight_decay: 0.01
+warmup_ratio: 0.05
+num_workers:  2
+
+seed: 42

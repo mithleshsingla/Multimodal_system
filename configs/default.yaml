@@ -1,0 +1,23 @@
+# configs/default.yaml — default training configuration
+# Run: python train.py --config configs/default.yaml
+
+# ── Paths ──────────────────────────────────────────────────────────────────
+data_dir:    "data"           # directory containing .jsonl files
+output_dir:  "outputs/run_default"
+
+# ── Model ──────────────────────────────────────────────────────────────────
+text_model_name: "sentence-transformers/all-MiniLM-L6-v2"
+embed_dim:   256              # shared embedding dimension (pose & text)
+lora_rank:   8                # LoRA rank for text encoder Q+V projections
+max_text_len: 64              # max token length for cue strings
+
+# ── Training ───────────────────────────────────────────────────────────────
+epochs:       30
+batch_size:   64
+lr:           3.0e-4
+weight_decay: 0.01
+warmup_ratio: 0.05            # fraction of total steps used for linear warmup
+num_workers:  2
+
+# ── Reproducibility ────────────────────────────────────────────────────────
+seed: 42
